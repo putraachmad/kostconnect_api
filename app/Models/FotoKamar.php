@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class FotoKamar extends Model
 {
@@ -16,7 +17,7 @@ class FotoKamar extends Model
 
     public function getUrlAttribute(): string
     {
-        return asset('storage/' . $this->nama_file);
+        return Storage::disk('public')->url($this->nama_file);
     }
 
     public function kamar()

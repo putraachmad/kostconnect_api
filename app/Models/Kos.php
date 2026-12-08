@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Kos extends Model
 {
@@ -15,7 +16,7 @@ class Kos extends Model
 
     public function getFotoUrlAttribute(): ?string
     {
-        return $this->foto_kos ? asset('storage/' . $this->foto_kos) : null;
+        return $this->foto_kos ? Storage::disk('public')->url($this->foto_kos) : null;
     }
 
     public function admin()
